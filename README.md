@@ -1,5 +1,8 @@
 # TOON MCP Server
 
+[![npm version](https://badge.fury.io/js/toon-mcp-server.svg)](https://www.npmjs.com/package/toon-mcp-server)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 MCP (Model Context Protocol) server for **TOON (Token-Oriented Object Notation)** encoding. Reduce LLM token usage by **50-70%** when sending structured data.
 
 ## What is TOON?
@@ -25,24 +28,17 @@ TOON is a compact data format optimized for LLM input. Instead of repeating fiel
 
 ## Installation
 
-### As MCP Server (Claude Desktop / Claude Code)
+### Quick Start (npx - no install needed)
 
-1. Clone or download this repository
-2. Install dependencies:
-   ```bash
-   cd toon-mcp
-   npm install
-   ```
-
-3. Add to your MCP settings:
+Add to your MCP settings:
 
 **Claude Desktop** (`~/Library/Application Support/Claude/claude_desktop_config.json`):
 ```json
 {
   "mcpServers": {
     "toon": {
-      "command": "node",
-      "args": ["/path/to/toon-mcp/src/index.js"]
+      "command": "npx",
+      "args": ["-y", "toon-mcp-server"]
     }
   }
 }
@@ -53,8 +49,25 @@ TOON is a compact data format optimized for LLM input. Instead of repeating fiel
 {
   "mcpServers": {
     "toon": {
-      "command": "node",
-      "args": ["/path/to/toon-mcp/src/index.js"]
+      "command": "npx",
+      "args": ["-y", "toon-mcp-server"]
+    }
+  }
+}
+```
+
+### Global Install
+
+```bash
+npm install -g toon-mcp-server
+```
+
+Then add to your MCP settings:
+```json
+{
+  "mcpServers": {
+    "toon": {
+      "command": "toon-mcp"
     }
   }
 }
@@ -62,9 +75,9 @@ TOON is a compact data format optimized for LLM input. Instead of repeating fiel
 
 ### As Claude Code Skill
 
-Copy `skills/toon.md` to your Claude Code skills directory:
 ```bash
-cp skills/toon.md ~/.claude/skills/
+# Download the skill
+curl -o ~/.claude/skills/toon.md https://raw.githubusercontent.com/elminson/toon-mcp/main/skills/toon.md
 ```
 
 Then use `/toon` in Claude Code.
@@ -104,7 +117,7 @@ Just ask Claude to use the tools:
 ### Programmatic (Node.js)
 
 ```javascript
-const { ToonEncoder } = require('./src/toon-encoder.js');
+const { ToonEncoder } = require('toon-mcp-server/src/toon-encoder');
 
 // Encode
 const data = [
@@ -152,6 +165,10 @@ Tested with OpenAI GPT-4o-mini:
 - Deeply nested, non-uniform data
 - Small payloads (<5 items)
 - Data with many unique field structures
+
+## Contributing
+
+Pull requests welcome! Please open an issue first to discuss changes.
 
 ## License
 
