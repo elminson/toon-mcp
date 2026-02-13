@@ -1,0 +1,44 @@
+{
+  "name": "@anthropic-community/toon-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for TOON (Token-Oriented Object Notation) - Reduce LLM token usage by 50-70%",
+  "main": "src/index.js",
+  "bin": {
+    "toon-mcp": "./src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node test/test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/elminson/toon-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "toon",
+    "llm",
+    "tokens",
+    "optimization",
+    "claude",
+    "openai",
+    "anthropic",
+    "ai",
+    "cost-reduction"
+  ],
+  "author": "elminson",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/elminson/toon-mcp/issues"
+  },
+  "homepage": "https://github.com/elminson/toon-mcp#readme",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "zod": "^4.3.6"
+  }
+}
